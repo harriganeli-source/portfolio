@@ -1046,6 +1046,12 @@ img.thumb-zoomed {
   color: var(--color-gray-medium);
 }
 
+.doc-description a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .doc-main .video-container {
   margin-bottom: 0;
 }
