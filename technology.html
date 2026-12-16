@@ -33,7 +33,6 @@ a:hover{color:#000}
 .hero:after{display:none}
 .hero-inner{padding-top:clamp(45px,6.5vw,100px);padding-bottom:clamp(30px,4vw,58px)}
 .hero .eyebrow{color:var(--muted);margin-bottom:20px}
-.hero-heading-row{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
 .hero-sub{color:#52565a;font-size:clamp(19px,1.8vw,26px);margin:0 0 23px;line-height:1.48;max-width:460px}
 .hero-picture{margin:0;position:relative}
 .hero-picture img{position:static;width:100%;height:auto;aspect-ratio:2.39/1;object-fit:cover;object-position:50% 48%}
@@ -49,27 +48,74 @@ a:hover{color:#000}
 .footer a{border-color:#bfc3c6}
 .contact h2{letter-spacing:-.045em}
 #selected-work,#contact{scroll-margin-top:110px}
-@media(max-width:760px){.hero{min-height:0}.hero-heading-row{grid-template-columns:1fr;gap:22px}.hero-sub{margin-bottom:15px}.hero-picture img{aspect-ratio:16/10}.hero-picture figcaption{text-align:left}.intro{padding-top:64px}h1{font-size:clamp(48px,11vw,76px)}}
+@media(max-width:760px){.hero{min-height:0}.hero-sub{margin-bottom:15px}.hero-picture img{aspect-ratio:16/10}.hero-picture figcaption{text-align:left}.intro{padding-top:64px}h1{font-size:clamp(48px,11vw,76px)}}
 
 
-/* Full-width motion-led opening, with editorial copy on white underneath. */
-.hero-motion{margin:0;max-width:none;width:100%;position:relative;background:#101619}
-.hero-motion video{display:block;width:100%;height:clamp(340px,58vw,72vh);object-fit:cover;object-position:center;background:#101619}
-.hero-motion figcaption{background:#fff;padding-top:12px;padding-bottom:0}
-.hero-motion-toggle{position:absolute;right:clamp(16px,3vw,48px);top:clamp(16px,3vw,36px);border:1px solid rgba(255,255,255,.65);color:#fff;background:rgba(0,0,0,.46);padding:9px 15px;font:500 12px Roboto,Arial,sans-serif;cursor:pointer;letter-spacing:.03em}
+/* Keep the center of the frame open between the title and the invitation. */
+.hero-motion{margin:0;max-width:none;width:100%}
+.hero-stage{position:relative;isolation:isolate;background:#101619;color:#fff}
+.hero-stage video,.hero-stage::before{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-stage::before{
+  content:"";z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 61% 72% at 8% 11%,rgba(4,9,14,.78),rgba(4,9,14,.55) 64%,transparent),
+             radial-gradient(ellipse 54% 68% at 93% 91%,rgba(4,9,14,.85),rgba(4,9,14,.62) 63%,transparent);
+}
+.hero-motion figcaption{padding-block:12px}
+.hero-motion-toggle{position:absolute;right:clamp(16px,3vw,48px);top:clamp(16px,3vw,36px);border:1px solid rgba(255,255,255,.65);color:#fff;background:rgba(0,0,0,.55);padding:9px 15px;font:500 12px Roboto,Arial,sans-serif;cursor:pointer;letter-spacing:.03em}
 .hero-motion-toggle:hover{background:rgba(0,0,0,.75)}
-.hero-motion-toggle:focus-visible{outline:2px solid white;outline-offset:3px}
-.hero-inner{padding-top:clamp(38px,5.5vw,86px);padding-bottom:clamp(42px,6vw,90px)}
-.hero{border-bottom:1px solid var(--line)}
-@media(max-width:760px){.hero-motion video{height:auto;aspect-ratio:16/10;min-height:0}.hero-motion figcaption{text-align:left}.hero-inner{padding-top:40px}}
-
+.hero-stage :focus-visible{outline:2px solid white;outline-offset:4px}
+.hero-inner{
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:clamp(520px,min(72vh,71vw),900px);gap:48px;
+  padding-block:clamp(44px,4.4vw,76px);
+  text-shadow:0 1px 10px rgba(0,0,0,.32);
+}
+.hero .eyebrow{color:#fff;margin-bottom:16px}
+.hero h1{font-size:clamp(62px,6.9vw,116px);line-height:1;letter-spacing:-.045em}
+.hero-description{align-self:flex-end;max-width:clamp(340px,32vw,480px)}
+.hero-sub{text-wrap:balance;color:#fff;font-size:clamp(19px,1.68vw,25px);line-height:1.36;margin:0 0 18px}
+.hero .link{color:#fff;border-color:rgba(255,255,255,.75)}
+.hero .link:hover{border-color:#fff}
+@media(max-width:760px){
+  .hero-inner{min-height:clamp(460px,112vw,600px);padding-block:24px 28px;gap:130px}
+  .hero-stage video{
+    top:46%;height:min(82vw,82%);transform:translateY(-50%);object-position:34% center;
+    mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
+  }
+  .hero-stage::before{background:linear-gradient(180deg,rgba(4,9,14,.84),rgba(4,9,14,.6) 32%,transparent 45%,transparent 58%,rgba(4,9,14,.68) 70%,rgba(4,9,14,.92))}
+  .hero .eyebrow{text-wrap:balance;font-size:10px;max-width:calc(100% - 72px);margin-bottom:14px}
+  .hero h1{font-size:clamp(42px,12.8vw,74px)}
+  .hero-description{align-self:flex-start;max-width:400px}
+  .hero-sub{font-size:clamp(17px,3.4vw,20px);margin-bottom:13px}
+}
+@media(max-width:490px){
+  .hero .eyebrow span{display:block;font-size:0;line-height:0}
+}
 </style>
 <link rel="stylesheet" href="/css/navigation.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation"><a class="nav-logo" href="/">Eli Harr<span class="logo-i">ı<span class="i-dot"></span></span>gan</a><ul class="nav-links nav-menu"><li><a href="/">Video</a></li><li><a href="/photography">Photography</a></li><li><a href="/webdesign">Web Design</a></li><li><a href="/about">About</a></li><li><a href="/about#contact">Contact</a></li></ul></nav>
 <main id="top">
-<section class="hero" aria-labelledby="hero-heading"><figure class="hero-picture hero-motion" aria-label="Selected footage from The Room That's Ready"><video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="/images/technology-hero-v2.webp" aria-label="Muted cinematic film preview"><source media="(max-width: 760px)" src="/images/technology-hero-v2-mobile.mp4" type="video/mp4"><source src="/images/technology-hero-v2.mp4" type="video/mp4"></video><button type="button" class="hero-motion-toggle" id="hero-motion-toggle" aria-label="Pause film preview">Pause</button><figcaption class="wrap">From The Room That's Ready &nbsp; / &nbsp; 2026</figcaption></figure><div class="hero-inner wrap"><p class="eyebrow">Film &amp; creative direction &nbsp; / &nbsp; Emerging technology</p><div class="hero-heading-row"><h1 id="hero-heading">Make the<br>future visible.</h1><div><p class="hero-sub">Cinematic storytelling for complex technologies and ideas that are difficult to show.</p><a class="link" href="#selected-work">Explore the work <span aria-hidden="true">↓</span></a></div></div></div></section>
+<section class="hero" aria-labelledby="hero-heading">
+  <figure class="hero-picture hero-motion" aria-label="Selected footage from The Room That's Ready">
+    <div class="hero-stage">
+      <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="/images/technology-hero-v2.webp" aria-label="Muted cinematic film preview"><source media="(max-width: 760px)" src="/images/technology-hero-v2-mobile.mp4" type="video/mp4"><source src="/images/technology-hero-v2.mp4" type="video/mp4"></video>
+      <button type="button" class="hero-motion-toggle" id="hero-motion-toggle" aria-label="Pause film preview">Pause</button>
+      <div class="hero-inner wrap">
+        <div class="hero-title">
+          <p class="eyebrow">Film &amp; creative direction<span> &nbsp; / &nbsp; </span>Emerging technology</p>
+          <h1 id="hero-heading">Make the<br>future visible.</h1>
+        </div>
+        <div class="hero-description">
+          <p class="hero-sub">Cinematic storytelling for complex technologies and ideas that are difficult to show.</p>
+          <a class="link" href="#selected-work">Explore the work <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+    <figcaption class="wrap">From The Room That's Ready &nbsp; / &nbsp; 2026</figcaption>
+  </figure>
+</section>
 <section class="wrap intro"><div><p class="eyebrow" style="margin-bottom:17px">The work</p><h2>Some things can't be filmed. Yet.</h2></div><div class="intro-copy"><p>A new technology. A system that doesn't exist at scale. A future that is easy to describe, but difficult to imagine.</p><p>I work with innovators and subject-matter experts to turn those ideas into films that audiences can experience, understand and remember.</p></div></section>
 <section class="section wrap" id="selected-work"><div class="section-head"><p class="eyebrow">Selected project &nbsp; / &nbsp; 01</p><span class="meta">Healthcare · Digital transformation</span></div><div class="feature"><a href="/projects/the-room-thats-ready" aria-label="View The Room That's Ready case study"><img src="/images/room-thats-ready-poster.webp" alt="Film still from The Room That's Ready" loading="lazy"></a><div><p class="eyebrow">Scudder Oration · 2026</p><h3>The Room That's Ready</h3><p>A three-and-a-half-minute film for Dr. Michael Rotondo's Scudder Oration on Trauma. It imagines a connected emergency-care system in which the response begins before a human reaches the patient.</p><p>Directed, produced and edited in collaboration with a clinical expert. Every frame was constructed, rather than photographed.</p><a class="link" href="/projects/the-room-thats-ready">View the case study <span aria-hidden="true">↗</span></a></div></div><div class="stills"><figure><img src="/images/room/kiosk.webp" alt="Autonomous emergency response infrastructure" loading="lazy"><figcaption>Systems visualization</figcaption></figure><figure><img src="/images/room/team.webp" alt="Clinical team in the film's imagined emergency-care system" loading="lazy"><figcaption>Clinical world-building</figcaption></figure></div></section>
 <section class="quote wrap"><p class="eyebrow">From the client</p><blockquote>“The film was the difference between a perceived unreachable set of constructs and an audience that walked away saying we could/should do this tomorrow.”<cite>Dr. Michael Rotondo · Trauma surgeon</cite></blockquote></section>
