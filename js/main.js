@@ -47,23 +47,20 @@ function initMobileMenu() {
  * Set active navigation link based on current page
  */
 function setActiveNavLink() {
-  const navLinks = document.querySelectorAll('.nav-menu a');
-  const currentPage = window.location.pathname;
-
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-
-    // Check if link matches current page
-    if (
-      (currentPage.includes(href) && href !== '/') ||
-      (currentPage === '/' && href === 'index.html') ||
-      (currentPage.endsWith('/') && href === 'index.html')
-    ) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
+  const menu = document.querySelector('body > nav .nav-menu');
+  if (!menu) return;
+  const page = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const active = page.startsWith('/projects/') ? '/' : page.startsWith('/web/') ? '/webdesign' : page;
+  const links = [['/', 'Video'], ['/photography', 'Photography'], ['/webdesign', 'Web Design'], ['/about', 'About'], ['/about#contact', 'Contact']];
+  menu.replaceChildren(...links.map(([href, label]) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = label;
+    if (href === active) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+    li.append(a);
+    return li;
+  }));
 }
 
 // ============================================================================
