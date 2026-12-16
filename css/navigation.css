@@ -1,0 +1,30 @@
+
+/* Shared editorial navigation, matching the technology landing page. */
+body > nav.site-nav, body > nav:has(> .nav-logo) {
+  position: sticky; top: 0; left: auto; right: auto; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; min-height: 80px; height: auto; width: 100%; max-width: none;
+  padding: 0 max(clamp(24px, 5.5vw, 88px), calc((100% - 1504px) / 2));
+  background: #151615; color: #eeede7; border-bottom: 1px solid #343632;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  font-family: Inter, Arial, Helvetica, sans-serif; font-size: 13px;
+}
+body > nav .nav-logo { font-size: 23px; font-weight: 500; letter-spacing: -.06em; color: #eeede7; white-space: nowrap; text-decoration: none; }
+body > nav .logo-i { position: relative; display: inline-block; }
+body > nav .i-dot { position: absolute; top: .3em; left: 50%; width: .18em; height: .18em; background: currentColor; border-radius: 50%; transform: translate(-50%,0); }
+body > nav .nav-links { position: static; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: clamp(14px, 2.8vw, 40px); list-style: none; padding: 0; margin: 0; background: transparent; border: 0; color: #a8aaa2; }
+body > nav .nav-links a { color: #a8aaa2; font-size: 13px; font-weight: 400; text-transform: capitalize; text-decoration: none; white-space: nowrap; position: relative; }
+body > nav .nav-links a:hover, body > nav .nav-links a.active, body > nav .nav-links a[aria-current="page"] { color: #eeede7; font-weight: 400; }
+body > nav .nav-links a.active::after, body > nav .nav-links a[aria-current="page"]::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1px; background: #eeede7; }
+body > nav .nav-links a:focus-visible, body > nav .nav-logo:focus-visible { outline: 2px solid #e4af76; outline-offset: 5px; }
+body > nav .hamburger { display: none; }
+body > nav + main { margin-top: 0; min-height: calc(100vh - 80px); }
+@media(max-width:760px) {
+  body > nav.site-nav, body > nav:has(> .nav-logo) { min-height: 68px; flex-wrap: wrap; padding-block: 15px; gap: 10px; }
+  body > nav .nav-links { justify-content: flex-start; gap: 15px; }
+}
+@media(max-width:380px) {
+  body > nav .nav-logo { font-size: 20px; }
+  body > nav .nav-links a { font-size: 12px; }
+}
+@media print { body > nav.site-nav, body > nav:has(> .nav-logo) { display:none; } }
