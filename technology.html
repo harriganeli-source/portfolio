@@ -51,13 +51,25 @@ a:hover{color:#000}
 #selected-work,#contact{scroll-margin-top:110px}
 @media(max-width:760px){.hero{min-height:0}.hero-heading-row{grid-template-columns:1fr;gap:22px}.hero-sub{margin-bottom:15px}.hero-picture img{aspect-ratio:16/10}.hero-picture figcaption{text-align:left}.intro{padding-top:64px}h1{font-size:clamp(48px,11vw,76px)}}
 
+
+/* Full-width motion-led opening, with editorial copy on white underneath. */
+.hero-motion{margin:0;max-width:none;width:100%;position:relative;background:#101619}
+.hero-motion video{display:block;width:100%;height:clamp(340px,58vw,72vh);object-fit:cover;object-position:center;background:#101619}
+.hero-motion figcaption{background:#fff;padding-top:12px;padding-bottom:0}
+.hero-motion-toggle{position:absolute;right:clamp(16px,3vw,48px);top:clamp(16px,3vw,36px);border:1px solid rgba(255,255,255,.65);color:#fff;background:rgba(0,0,0,.46);padding:9px 15px;font:500 12px Roboto,Arial,sans-serif;cursor:pointer;letter-spacing:.03em}
+.hero-motion-toggle:hover{background:rgba(0,0,0,.75)}
+.hero-motion-toggle:focus-visible{outline:2px solid white;outline-offset:3px}
+.hero-inner{padding-top:clamp(38px,5.5vw,86px);padding-bottom:clamp(42px,6vw,90px)}
+.hero{border-bottom:1px solid var(--line)}
+@media(max-width:760px){.hero-motion video{height:auto;aspect-ratio:16/10;min-height:0}.hero-motion figcaption{text-align:left}.hero-inner{padding-top:40px}}
+
 </style>
 <link rel="stylesheet" href="/css/navigation.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation"><a class="nav-logo" href="/">Eli Harr<span class="logo-i">ı<span class="i-dot"></span></span>gan</a><ul class="nav-links nav-menu"><li><a href="/">Video</a></li><li><a href="/photography">Photography</a></li><li><a href="/webdesign">Web Design</a></li><li><a href="/about">About</a></li><li><a href="/about#contact">Contact</a></li></ul></nav>
 <main id="top">
-<section class="hero" aria-labelledby="hero-heading"><div class="hero-inner wrap"><p class="eyebrow">Film &amp; creative direction &nbsp; / &nbsp; Emerging technology</p><div class="hero-heading-row"><h1 id="hero-heading">Make the<br>future visible.</h1><div><p class="hero-sub">Cinematic storytelling for complex technologies and ideas that are difficult to show.</p><a class="link" href="#selected-work">Explore the work <span aria-hidden="true">↓</span></a></div></div></div><figure class="hero-picture wrap"><img src="/images/room/dawn.webp" alt="An ambulance and rescue drone approach a distant hospital at dawn" fetchpriority="high"><figcaption>From The Room That's Ready &nbsp; / &nbsp; 2026</figcaption></figure></section>
+<section class="hero" aria-labelledby="hero-heading"><figure class="hero-picture hero-motion" aria-label="Selected footage from The Room That's Ready"><video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="/images/room-thats-ready-poster.webp" aria-label="Muted cinematic film preview"><source src="/images/room-thats-ready-video-preview.mp4" type="video/mp4"></video><button type="button" class="hero-motion-toggle" id="hero-motion-toggle" aria-label="Pause film preview">Pause</button><figcaption class="wrap">From The Room That's Ready &nbsp; / &nbsp; 2026</figcaption></figure><div class="hero-inner wrap"><p class="eyebrow">Film &amp; creative direction &nbsp; / &nbsp; Emerging technology</p><div class="hero-heading-row"><h1 id="hero-heading">Make the<br>future visible.</h1><div><p class="hero-sub">Cinematic storytelling for complex technologies and ideas that are difficult to show.</p><a class="link" href="#selected-work">Explore the work <span aria-hidden="true">↓</span></a></div></div></div></section>
 <section class="wrap intro"><div><p class="eyebrow" style="margin-bottom:17px">The work</p><h2>Some things can't be filmed. Yet.</h2></div><div class="intro-copy"><p>A new technology. A system that doesn't exist at scale. A future that is easy to describe, but difficult to imagine.</p><p>I work with innovators and subject-matter experts to turn those ideas into films that audiences can experience, understand and remember.</p></div></section>
 <section class="section wrap" id="selected-work"><div class="section-head"><p class="eyebrow">Selected project &nbsp; / &nbsp; 01</p><span class="meta">Healthcare · Digital transformation</span></div><div class="feature"><a href="/projects/the-room-thats-ready" aria-label="View The Room That's Ready case study"><img src="/images/room-thats-ready-poster.webp" alt="Film still from The Room That's Ready" loading="lazy"></a><div><p class="eyebrow">Scudder Oration · 2026</p><h3>The Room That's Ready</h3><p>A three-and-a-half-minute film for Dr. Michael Rotondo's Scudder Oration on Trauma. It imagines a connected emergency-care system in which the response begins before a human reaches the patient.</p><p>Directed, produced and edited in collaboration with a clinical expert. Every frame was constructed, rather than photographed.</p><a class="link" href="/projects/the-room-thats-ready">View the case study <span aria-hidden="true">↗</span></a></div></div><div class="stills"><figure><img src="/images/room/kiosk.webp" alt="Autonomous emergency response infrastructure" loading="lazy"><figcaption>Systems visualization</figcaption></figure><figure><img src="/images/room/team.webp" alt="Clinical team in the film's imagined emergency-care system" loading="lazy"><figcaption>Clinical world-building</figcaption></figure></div></section>
 <section class="quote wrap"><p class="eyebrow">From the client</p><blockquote>“The film was the difference between a perceived unreachable set of constructs and an audience that walked away saying we could/should do this tomorrow.”<cite>Dr. Michael Rotondo · Trauma surgeon</cite></blockquote></section>
@@ -65,5 +77,17 @@ a:hover{color:#000}
 <section class="section wrap approach"><figure><img src="/images/room/reverse.webp" alt="A trauma team awaits arriving paramedics in the first light of dawn" loading="lazy"><figcaption style="margin-top:9px">The Room That's Ready · Final sequence</figcaption></figure><div><p class="eyebrow">Approach</p><h2>Believability over spectacle.</h2><p>The process starts with understanding the technology and the audience. I develop the story, design the world and work with subject-matter experts to make sure the details hold up.</p><p>Generative production, motion graphics, compositing, editing and sound come together in one continuous creative process.</p><a class="link" href="/about">More about me <span aria-hidden="true">↗</span></a></div></section>
 <section class="contact wrap" id="contact"><p class="eyebrow">Start a conversation</p><h2>What are you trying to make visible?</h2><p>Based in Rochester, New York. Working with teams wherever ambitious ideas are taking shape.</p><a class="link" href="mailto:harrigan.eli@gmail.com?subject=Technology%20film%20inquiry">Discuss a project <span aria-hidden="true">↗</span></a></section>
 </main><footer class="footer wrap"><span>© 2026 Eli Harrigan</span><a href="/">Back to portfolio</a></footer>
+<script>
+(function(){
+ const v=document.getElementById('hero-video'),b=document.getElementById('hero-motion-toggle');
+ if(!v||!b)return;
+ function sync(){b.textContent=v.paused?'Play':'Pause';b.setAttribute('aria-label',v.paused?'Play film preview':'Pause film preview')}
+ v.muted=true;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+ v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('error',()=>{b.hidden=true});
+ b.addEventListener('click',()=>{if(v.paused)v.play().catch(sync);else v.pause()});
+ sync();
+})();
+</script>
 </body>
 </html>
